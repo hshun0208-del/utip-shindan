@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://utip-shindan.vercel.app/sitemap.xml
