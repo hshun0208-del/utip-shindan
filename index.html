@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>配信どうぶつ診断｜ライバーに向いてる？16タイプで配信スタイル診断</title>
-<meta name="description" content="12の質問で、あなたに合う配信スタイルを16タイプの動物で診断。顔出しなし・未経験からでもOK。">
+<title>ライバー診断｜16タイプでわかるライバータイプ診断【無料・1分】配信どうぶつ診断</title>
+<meta name="description" content="無料のライバー診断。12問・約1分で、あなたに向いている配信スタイルを16タイプで診断します。Vライバーや顔出しなしの配信を考えている人、配信未経験の人もOK。">
 <link rel="canonical" href="https://utip-shindan.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="配信どうぶつ診断｜あなたは16タイプのどの動物？">
+<meta property="og:title" content="ライバー診断｜あなたは16タイプのどのライバー？">
 <meta property="og:description" content="12の質問・約1分で、あなたに合う配信スタイルがわかるよ。">
 <meta property="og:url" content="https://utip-shindan.vercel.app/">
 <meta property="og:image" content="https://utip-shindan.vercel.app/ogp.jpg">
@@ -140,6 +140,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
 .note{font-size:13px;color:var(--sub)}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .actions .btn{flex:1 1 150px;font-size:15px;padding:14px 16px}
+.about{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 6px 16px var(--shadow);display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.85}
+.about h2{font-size:17px}
+.about h3{font-size:15px;margin:6px 0 0;color:var(--aqua)}
+.about ul{margin:0;padding-left:1.2em}
+.about dl{margin:0}
+.about dt{font-weight:700;margin-top:6px}
+.about dd{margin:0;color:var(--sub)}
+.about a{color:var(--aqua)}
 .typelinks{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 6px 16px var(--shadow)}
 .typelinks h2{font-size:15px;margin-bottom:8px}
 .typelinks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
@@ -156,9 +164,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
   <section id="v-intro" style="display:contents">
     <div class="hero">
       <div class="txt">
-        <span class="eyebrow">星見アクアの</span>
+        <span class="eyebrow">無料ライバー診断</span>
         <h1>配信<span>どうぶつ</span><br>診断</h1>
-        <p>12の質問で、あなたに合う配信スタイルを16タイプの動物で診断するよ。</p>
+        <p>12の質問で、あなたに向いているライバータイプを16タイプの動物で診断するよ。</p>
         <div class="meta"><span class="chip">全12問</span><span class="chip">約1分</span><span class="chip p">配信未経験でもOK</span></div>
         <button class="btn" id="start">診断をはじめる</button>
       </div>
@@ -169,10 +177,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
       <div class="axis"><b>届け方</b><span class="pair"><span class="chip">声で届ける</span><span class="chip">姿も見せる</span></span></div>
       <div class="axis"><b>話し方</b><span class="pair"><span class="chip">話し手</span><span class="chip">聞き手</span></span></div>
       <div class="axis"><b>ペース</b><span class="pair"><span class="chip">コツコツ</span><span class="chip">イベント</span></span></div>
-      <div class="axis"><b>原動力</b><span class="pair"><span class="chip">つながり</span><span class="chip p">表現</span></span></div>
+      <div class="axis"><b>原動力</b><span class="pair"><span class="chip">つながり</span><span class="chip">表現</span></span></div>
     </div>
     <div class="sec-h"><h2>全16タイプ</h2><small>タップで中身が見られるよ</small></div>
     <div class="grid16" id="grid"></div>
+    <section class="about">
+      <h2>このライバー診断でわかること</h2>
+      <p>配信どうぶつ診断は、ライバーとしての向き・不向きではなく、<b>あなたに合う配信スタイル</b>がわかる16タイプ診断です。「声で届けるか、姿も見せるか」「話し手か、聞き手か」「コツコツ型か、イベント型か」「つながりと表現、どちらが原動力か」の4つの軸から、あなたのライバータイプを動物で表します。</p>
+      <p>結果には、おすすめの配信スタイル、デビューから最初の30日の作戦、コラボ相性のいいタイプがのっています。</p>
+      <h3>こんな人におすすめ</h3>
+      <ul>
+        <li>ライバーを始めてみたいけれど、自分に何が向いているかわからない</li>
+        <li>Vライバーや顔出しなしの配信に興味がある</li>
+        <li>雑談・歌・作業配信など、どんな配信をするか迷っている</li>
+      </ul>
+      <h3>よくある質問</h3>
+      <dl>
+        <dt>無料でできますか？</dt><dd>はい、無料です。登録もいりません。</dd>
+        <dt>何問ありますか？</dt><dd>2択の質問が12問で、約1分で終わります。</dd>
+        <dt>顔出しなしでも配信できますか？</dt><dd>できます。声だけのラジオ配信なら、顔を出さずに活動できます。くわしくは<a href="/guide/">はじめての配信ガイド</a>をどうぞ。</dd>
+      </dl>
+    </section>
     <nav class="typelinks" aria-label="タイプ別の解説">
       <h2>タイプ別の解説ページ</h2>
       <ul>
