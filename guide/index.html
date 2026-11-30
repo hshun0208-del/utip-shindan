@@ -32,6 +32,15 @@
   .bar{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));
     background:rgba(255,255,255,.95);backdrop-filter:blur(8px);box-shadow:0 -4px 16px rgba(40,85,150,.12);display:flex;gap:10px;justify-content:center}
   .bar a{flex:1;max-width:260px;text-align:center;padding:12px 10px;font-size:15px}
+.notes{margin:14px 16px 0;background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 6px 16px rgba(40,85,150,.12)}
+.notes h2,.notes h3{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.notes h2 small,.notes h3 small{font-size:11px;font-weight:700;color:#fff;background:#41c9b4;border-radius:99px;padding:2px 8px}
+.notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.notes a{display:flex;flex-direction:column;gap:2px;padding:10px 34px 10px 14px;border:1.5px solid #d9e7f6;border-radius:14px;text-decoration:none;color:var(--ink);position:relative;background:#fff}
+.notes a::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--aqua)}
+.notes a b{font-size:14px;line-height:1.5}
+.notes a small{font-size:12px;color:var(--sub);line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -67,6 +76,16 @@
     <a class="btn" id="line1" href="https://liff.line.me/2006525319-5EqD4V9D/landing?follow=%40530nmysb&lp=I5f293&liff_id=2006525319-5EqD4V9D" target="_blank" rel="noopener">公式LINEで相談する</a>
     <a class="btn aqua" id="diag1" href="/">配信どうぶつ診断をやってみる</a>
   </div>
+  <section class="notes">
+    <h2>アクアの読みもの<small>note</small></h2>
+    <ul>
+      <li><a href="https://note.com/aqua_utip/n/nba8567ef48b4" target="_blank" rel="noopener" data-note="1"><b>Palmuの時給、いくら？ランク別一覧</b><small>ランクごとの時給と、もらえる金額の計算方法</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n03f58868b1de" target="_blank" rel="noopener" data-note="2"><b>Palmuのランクの上げ方</b><small>ランクポイントのしくみと、7日間の組み立て方</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n256886eb9180" target="_blank" rel="noopener" data-note="3"><b>顔出しなしでPalmuを始める</b><small>声だけのラジオ配信のやり方と、身バレ対策</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n2de78046d94d" target="_blank" rel="noopener" data-note="4"><b>デビュー30日にやるべき5つのこと</b><small>新人のうちに応援を集めるコツ</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n4f46cb3b4ddc" target="_blank" rel="noopener" data-note="5"><b>PalmuとPococha、どっちが向いてる？</b><small>2つのアプリのしくみの違いを比較</small></a></li>
+    </ul>
+  </section>
 </div>
 <nav class="bar">
   <a class="btn aqua" id="diag2" href="/">診断する</a>
@@ -77,6 +96,7 @@
   ['line1','line2'].forEach(id=>document.getElementById(id).addEventListener('click',()=>t('line_click',{from:'guide'})));
   ['diag1','diag2'].forEach(id=>document.getElementById(id).addEventListener('click',()=>t('guide_to_quiz')));
   let done=false;window.addEventListener('scroll',()=>{if(!done&&innerHeight+scrollY>=document.body.scrollHeight-400){done=true;t('guide_read_end')}},{passive:true});
+  document.querySelectorAll('[data-note]').forEach(a=>a.addEventListener('click',()=>t('note_click',{from:'guide',note_no:a.dataset.note})));
   t('guide_view');
 </script>
 </body>

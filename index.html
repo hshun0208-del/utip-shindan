@@ -152,6 +152,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
 .about dt{font-weight:700;margin-top:6px}
 .about dd{margin:0;color:var(--sub)}
 .about a{color:var(--aqua)}
+.notes{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 6px 16px rgba(40,85,150,.12)}
+.notes h2,.notes h3{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.notes h2 small,.notes h3 small{font-size:11px;font-weight:700;color:#fff;background:#41c9b4;border-radius:99px;padding:2px 8px}
+.notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.notes a{display:flex;flex-direction:column;gap:2px;padding:10px 34px 10px 14px;border:1.5px solid #d9e7f6;border-radius:14px;text-decoration:none;color:var(--ink);position:relative;background:#fff}
+.notes a::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--aqua)}
+.notes a b{font-size:14px;line-height:1.5}
+.notes a small{font-size:12px;color:var(--sub);line-height:1.5}
+
 .typelinks{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 6px 16px var(--shadow)}
 .typelinks h2{font-size:15px;margin-bottom:8px}
 .typelinks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
@@ -202,6 +211,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
         <dt>顔出しなしでも配信できますか？</dt><dd>できます。声だけのラジオ配信なら、顔を出さずに活動できます。くわしくは<a href="/guide/">はじめての配信ガイド</a>をどうぞ。</dd>
       </dl>
     </section>
+    <section class="notes">
+    <h2>アクアの読みもの<small>note</small></h2>
+    <ul>
+      <li><a href="https://note.com/aqua_utip/n/nba8567ef48b4" target="_blank" rel="noopener" data-note="1"><b>Palmuの時給、いくら？ランク別一覧</b><small>ランクごとの時給と、もらえる金額の計算方法</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n03f58868b1de" target="_blank" rel="noopener" data-note="2"><b>Palmuのランクの上げ方</b><small>ランクポイントのしくみと、7日間の組み立て方</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n256886eb9180" target="_blank" rel="noopener" data-note="3"><b>顔出しなしでPalmuを始める</b><small>声だけのラジオ配信のやり方と、身バレ対策</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n2de78046d94d" target="_blank" rel="noopener" data-note="4"><b>デビュー30日にやるべき5つのこと</b><small>新人のうちに応援を集めるコツ</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n4f46cb3b4ddc" target="_blank" rel="noopener" data-note="5"><b>PalmuとPococha、どっちが向いてる？</b><small>2つのアプリのしくみの違いを比較</small></a></li>
+    </ul>
+  </section>
     <nav class="typelinks" aria-label="タイプ別の解説">
       <h2>タイプ別の解説ページ</h2>
       <ul>
@@ -393,5 +412,6 @@ const m=(location.hash||'').match(/^#t(\d{2})$/);
 if(m&&T[+m[1]]) result(+m[1],null);
 </script>
 
+<script>document.querySelectorAll("[data-note]").forEach(a=>a.addEventListener("click",()=>{try{gtag("event","note_click",{from:"top",note_no:a.dataset.note})}catch(e){}}));</script>
 </body>
 </html>

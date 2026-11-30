@@ -66,6 +66,15 @@
     <a class="partner" href="/type/03/"><img src="/img/03.jpg" alt="" width="80" height="80" loading="lazy"><span><small>TYPE 03</small><b>にぎやかペンギン</b><small>話し手と聞き手で、おたがいの得意を活かせます</small></span></a>
   </section>
 
+  <section class="notes">
+    <h2>アクアの読みもの<small>note</small></h2>
+    <ul>
+      <li><a href="https://note.com/aqua_utip/n/n2de78046d94d" target="_blank" rel="noopener" data-note="4"><b>デビュー30日にやるべき5つのこと</b><small>新人のうちに応援を集めるコツ</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n256886eb9180" target="_blank" rel="noopener" data-note="3"><b>顔出しなしでPalmuを始める</b><small>声だけのラジオ配信のやり方と、身バレ対策</small></a></li>
+      <li><a href="https://note.com/aqua_utip/n/n03f58868b1de" target="_blank" rel="noopener" data-note="2"><b>Palmuのランクの上げ方</b><small>ランクポイントのしくみと、7日間の組み立て方</small></a></li>
+    </ul>
+  </section>
+
   <section class="cta">
     <h2>あなたは本当に手つなぎラッコ？</h2>
     <p>12問・約1分の診断で、あなたのタイプがわかります。配信を始めてみたい人は、Palmuの始め方をまとめたガイドもどうぞ。</p>
@@ -102,6 +111,7 @@
   t('type_page_view',{type_no:'07'});
   document.getElementById('go-quiz').addEventListener('click',()=>t('type_to_quiz',{type_no:'07'}));
   document.getElementById('go-guide').addEventListener('click',()=>t('type_to_guide',{type_no:'07'}));
+  document.querySelectorAll('[data-note]').forEach(a=>a.addEventListener('click',()=>t('note_click',{from:'type_page',type_no:'07',note_no:a.dataset.note})));
   document.getElementById('go-line').addEventListener('click',()=>t('line_click',{from:'type_page',type_no:'07'}));
 </script>
 </body>
