@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>配信どうぶつ診断｜星見アクア</title>
+<title>配信どうぶつ診断｜ライバーに向いてる？16タイプで配信スタイル診断</title>
 <meta name="description" content="12の質問で、あなたに合う配信スタイルを16タイプの動物で診断。顔出しなし・未経験からでもOK。">
+<link rel="canonical" href="https://utip-shindan.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="配信どうぶつ診断｜あなたは16タイプのどの動物？">
 <meta property="og:description" content="12の質問・約1分で、あなたに合う配信スタイルがわかるよ。">
@@ -139,6 +140,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
 .note{font-size:13px;color:var(--sub)}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .actions .btn{flex:1 1 150px;font-size:15px;padding:14px 16px}
+.typelinks{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 6px 16px var(--shadow)}
+.typelinks h2{font-size:15px;margin-bottom:8px}
+.typelinks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.typelinks a{color:var(--aqua)}
+.more{align-self:flex-start;color:var(--aqua);font-weight:700;font-size:14px}
 .foot{text-align:center;font-size:12px;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -167,6 +173,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
     </div>
     <div class="sec-h"><h2>全16タイプ</h2><small>タップで中身が見られるよ</small></div>
     <div class="grid16" id="grid"></div>
+    <nav class="typelinks" aria-label="タイプ別の解説">
+      <h2>タイプ別の解説ページ</h2>
+      <ul>
+      <li><a href="/type/01/">おしゃべりネコ</a></li>
+      <li><a href="/type/02/">ものがたりインコ</a></li>
+      <li><a href="/type/03/">にぎやかペンギン</a></li>
+      <li><a href="/type/04/">歌声カナリア</a></li>
+      <li><a href="/type/05/">夜ふかしフクロウ</a></li>
+      <li><a href="/type/06/">もくもくウサギ</a></li>
+      <li><a href="/type/07/">手つなぎラッコ</a></li>
+      <li><a href="/type/08/">リクエストクジラ</a></li>
+      <li><a href="/type/09/">にこにこハムスター</a></li>
+      <li><a href="/type/10/">おしゃれキツネ</a></li>
+      <li><a href="/type/11/">お祭りワンコ</a></li>
+      <li><a href="/type/12/">ステージクジャク</a></li>
+      <li><a href="/type/13/">ほっこりパンダ</a></li>
+      <li><a href="/type/14/">てしごとリス</a></li>
+      <li><a href="/type/15/">旗ふりアルパカ</a></li>
+      <li><a href="/type/16/">きらめきハクチョウ</a></li>
+      </ul>
+    </nav>
     <p class="foot">配信どうぶつ診断｜Palmu専属ライバー事務所 Utip</p>
   </section>
 
@@ -195,6 +222,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
         <p id="r-desc"></p>
         <div class="block"><h3>おすすめの配信スタイル</h3><ul id="r-styles"></ul></div>
         <div class="block"><h3>最初の30日の作戦</h3><p id="r-plan"></p></div>
+        <a class="more" id="r-more" href="#">このタイプの詳しい解説を読む →</a>
         <div class="block"><h3>コラボすると相性ばつぐん</h3>
           <button class="partner" id="r-partner"><img id="r-pimg" alt=""><span><small id="r-pno"></small><b id="r-pname"></b><small>話し手と聞き手で、おたがいの得意を活かせるよ</small></span></button>
         </div>
@@ -301,6 +329,7 @@ function result(n,score){
   $('r-name').textContent=t.n; $('r-catch').textContent=t.c; $('r-desc').textContent=t.d;
   $('r-styles').innerHTML=t.s.map(x=>`<li>${x}</li>`).join('');
   $('r-plan').textContent=t.p;
+  $('r-more').href='/type/'+pad(n)+'/';
   $('r-meters').innerHTML=AXS.map((pair,i)=>{
     const pct=Math.round(sc[i]/3*100), right=b[i]===1;
     const w=right?pct:100-pct;
